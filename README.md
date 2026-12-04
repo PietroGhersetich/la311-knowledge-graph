@@ -12,7 +12,7 @@ Further visual summaries and architectural slides are available in the [Project 
 
 The source dataset provides municipal 311 service requests across Los Angeles (Jan–Oct 2025) under a **CC0 1.0 Universal** public domain dedication, covering 9 reporting channels and 6 responsible city departments (~92% closed tickets).
 
-To keep the repository lightweight and within GitHub file limits while preserving rich real-world coverage, the pipeline processes a representative **20,000-ticket extract**:
+Since the original raw 2025 CSV was much larger (generating ~5 million triples / ~700 MB), for simplicity and GitHub file size limits the pipeline works on a truncated, representative **20,000-ticket extract**:
 
 1. **Requirements & Domain Analysis**: License verification, resource naming strategy (Hash vs. Slash URIs), and functional/UI specification ([`requirements/`](requirements/)).
 2. **Data Cleaning & Reconciliation**: 31 cleaning operations and 14 Wikidata linking operations automated in **OpenRefine** ([`openrefine/`](openrefine/)).
@@ -20,15 +20,6 @@ To keep the repository lightweight and within GitHub file limits while preservin
 4. **RML Mapping & Materialization**: Declarative **YARRRML / RML** mappings executed with **Morph-KGC** to produce **547,870 RDF triples** ([`mappings/`](mappings/), [`rdf/`](rdf/)).
 5. **SHACL Validation**: Structural and datatype conformance verification via **PySHACL** ([`shacl/`](shacl/)).
 6. **Linked Data Publishing & Web Explorer**: Deployment on **Ontotext GraphDB** ([`graphdb/`](graphdb/)) and live exploration via the **LA 311 Fieldnotes** web app ([`application/la311-App/`](application/la311-App/)).
-
----
-
-## Key Challenges
-
-- **Dataset Scale vs. GitHub Limits**: Materializing the full raw 2025 CSV generates roughly 5 million triples (~700 MB), exceeding GitHub limits. The repository tracks the 20,000-row cleaned CSV extracts (`~7–8 MB`) and their materialized Turtle graphs (`~29 MB` each) so every pipeline and application step runs out of the box.
-- **OWL Multiple-Domain Semantics**: Initially declaring multiple `rdfs:domain` classes on `la311:name` caused an unintended OWL class intersection ($\text{Organization} \sqcap \text{Service}$). The property was cleanly split into `la311:organizationName` and `la311:serviceName` across the ontology, RML mappings, SPARQL queries, and RDF data.
-- **URI Percent-Encoding Hygiene**: Raw department and service labels containing spaces and apostrophes (e.g., `LSD Review Group`, `Council's Office`) originally produced percent-encoded IRIs (`%20`, `%27`). In-place OpenRefine GREL transforms normalized identifiers (`LSD_Review_Group`, `Councils_Office`) without altering the CSV schema.
-- **Civic Geography Over-Constraints**: First-run SHACL validation flagged 190 `sh:MaxCountConstraintComponent` violations where street intersections legitimately carried multiple address labels and `{NC}_{CD}` administrative regions crossed multiple Area Planning Commissions and LAPD precincts.
 
 ---
 
@@ -186,7 +177,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Team
 
-- **Michele Dussin** — [@Duss02](https://github.com/Duss02) *(Leader)*
+- **Michele Dussin** — [@Duss02](https://github.com/Duss02)
 - **Pietro Ghersetich** — [@PietroGhersetich](https://github.com/PietroGhersetich)
 - **Alessio Pizzini** — [@AlessioPi](https://github.com/AlessioPi)
 - **Filippo Morelli** — [@FilippoMorellii](https://github.com/FilippoMorellii)
