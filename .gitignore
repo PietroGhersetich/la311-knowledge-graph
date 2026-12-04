@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Vite / Frontend
+node_modules/
+application/la311-App/app/node_modules/
+application/la311-App/app/dist/
+application/la311-App/app/.env
+
+# Local GraphDB binaries & runtime data
+application/la311-App/tools/
+graphdb-*/
+
+# Large raw source CSVs (>50 MB; truncated CSVs for RML are tracked)
+csv/MyLA311_2025.csv
+csv/MyLA311_2025-updated.csv
+
+# LaTeX build artifacts (compiled PDFs remain tracked)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
